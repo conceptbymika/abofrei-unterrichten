@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abofrei unterrichten – der Tool-Vergleich für Lehrkräfte</title>
+<meta name="description" content="Was kosten Kahoot!, Padlet &amp; Co., was kann die Gratis-Version und welche kostenlosen Alternativen gibt es? Ein Tool-Vergleich für Lehrkräfte, jeder Eintrag mit Quellen.">
+<link rel="canonical" href="https://abofrei-unterrichten.de/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1a3fb0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16245c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abofrei unterrichten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Abofrei unterrichten – der Tool-Vergleich für Lehrkräfte">
+<meta property="og:description" content="Bezahl-Tools für den Unterricht und ihre kostenlosen Alternativen: was die Gratis-Version kann, was das Abo kostet. Jeder Eintrag mit Quellen.">
+<meta property="og:url" content="https://abofrei-unterrichten.de/">
+<meta property="og:image" content="https://abofrei-unterrichten.de/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abofrei unterrichten – der Tool-Vergleich für Lehrkräfte">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: sachlich, hilfreich, wie ein guter Kollege im Lehrerzimmer
+   IDEA: ein kariertes Schulheft, in dem die Lehrkraft mit Rotstift Spartipps notiert
+   PICTURE: das Werkzeug selbst – Filter + Karten "Bezahl-Tool → Alternativen"
+   COLOUR/TYPE: Heftweiß mit Karo, Tintenblau dominant, Rotstift als Akzent; Systemschriften, Randnotizen in Handschrift-Schriften des Geräts (keine Anfragen an fremde Server)
+   LAYOUT: blauer Titelstreifen, Filterleiste, Kartenraster, Checkliste, Prüfhinweise */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1424);--grid:light-dark(#e3e9f7,#1a2238);
+ --ink:light-dark(#14182b,#e9ecf6);--muted:light-dark(#545b72,#a5acc4);
+ --blue:light-dark(#1a3fb0,#8aa6ff);--strip:light-dark(#1a3fb0,#16245c);
+ --red:light-dark(#c8202a,#ff7a80);--card:light-dark(#ffffffee,#151c31ee);
+ --line:light-dark(#cfd6ea,#2b3552);--free:light-dark(#e8eefc,#1d2a52);--ok:light-dark(#e6f0ff,#1b2a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--blue)}
+header{background:var(--strip);color:#fff;background-image:none}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%;text-wrap:balance}
+header p{margin:14px 0 0;max-width:60ch;color:#dfe6ff}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stat b{display:block;font-size:clamp(36px,5vw,52px);line-height:1;font-weight:800;font-stretch:112%}
+.stat span{font-size:14px;color:#dfe6ff}
+.hand{font-family:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;font-weight:700;color:var(--red);font-size:19px;line-height:1.35}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:14px max(5vw,16px)}
+.controls .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 520px}
+.chip,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn:disabled{opacity:.6;cursor:default}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:0 1 240px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#count{font-size:14px;color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card h2{margin:0;font-size:26px;line-height:1.1;font-weight:800;font-stretch:108%}
+.cat{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:2px 10px;white-space:nowrap}
+dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0}
+.price{font-weight:700}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--ok);color:var(--blue)}
+.badge.part{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.note{margin:0;font-size:14px;color:var(--red)}
+.alts{border-top:1.5px dashed var(--line);padding-top:14px}
+.alts h3{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;background:var(--free);border-radius:10px;margin-bottom:8px}
+.alt a{font-weight:700;text-decoration:none}.alt a:hover{text-decoration:underline}
+.alt p{grid-column:1/-1;margin:0;font-size:15px;color:var(--muted)}
+.alt .src{font-size:13px}
+.tag{font-size:13px;font-weight:700;color:var(--blue);text-align:right}
+.meta{margin:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.meta a{color:inherit}
+.linkbtn{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--red);text-decoration:underline;cursor:pointer;min-height:32px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.check div{background:var(--card);border-top:4px solid var(--ink);padding:18px 20px}
+.check h3{margin:0 0 6px;font-size:18px}
+.check p{margin:0;font-size:15px;color:var(--muted)}
+h2.sec{font-size:clamp(26px,3.5vw,36px);line-height:1.1;margin:0 0 20px;font-stretch:110%}
+footer{font-size:14px;color:var(--muted)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+a.linkbtn{display:inline-flex;align-items:center}
+header .wrap.topline{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.01em}
+.brand span{font-weight:400;color:#dfe6ff}
+.legal-nav{font-size:14px;color:#dfe6ff}.legal-nav a{color:#dfe6ff}
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;font-size:15px}
+.legal section{scroll-margin-top:260px}
+.legal h2{font-size:24px;margin:0 0 12px}
+.legal h3{font-size:16px;margin:18px 0 4px}
+.legal p{margin:0 0 8px;color:var(--ink)}
+.legal .small{color:var(--muted);font-size:14px}
+@media(max-width:700px){.legal{grid-template-columns:1fr}.legal section{scroll-margin-top:16px}}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr}.stats{justify-content:flex-start}.controls{position:static}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<header class="band" id="top">
+ <div class="wrap topline">
+  <a class="brand" href="#top">Abofrei unterrichten <span>· der Tool-Vergleich für Lehrkräfte</span></a>
+  <nav class="legal-nav" aria-label="Rechtliches"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></nav>
+ </div>
+ <div class="wrap">
+  <div>
+   <h1>Für viele Bezahl-Tools gibt es kostenlose Alternativen</h1>
+   <p>Von Kahoot! über Padlet bis zu KI-Chatbots und Noten-Apps: was die Gratis-Version kann, was das Abo kostet und welche Tools Ähnliches günstiger oder gratis leisten. Jeder Eintrag ist mit den Seiten der Anbieter abgeglichen und nennt seine Quellen.</p>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sPaid">0</b><span>Bezahl-Tools</span></div>
+   <div class="stat"><b id="sFree">0</b><span>Alternativen</span></div>
+   <div class="stat"><b id="sAll">0</b><span>Tools gesamt</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="controls">
+ <div class="wrap">
+  <div class="chips" id="chips" role="group" aria-label="Kategorie filtern"></div>
+  <input id="q" type="search" placeholder="Tool suchen, z. B. Kahoot" aria-label="Tool suchen">
+  <a class="btn primary" id="openFb" href="https://docs.google.com/forms/d/e/1FAIpQLSfOxMFgCq_5odTV4WNOekcj6OyijHAmBovnKLmLTWM9OevD0g/viewform" target="_blank" rel="noopener" title="Öffnet ein Google-Formular in einem neuen Tab">Fehler melden / Tool vorschlagen</a>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <p id="count"></p>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="sec">Bevor du ein Tool im Unterricht nutzt</h2>
+  <div class="check">
+   <div><h3>Lizenz schon vorhanden?</h3><p>Viele Unis, Schulen und Länder haben Lizenzen oder eigene Angebote, z. B. TaskCards an einigen Unis oder AIS.chat (früher telli) über die Schule. Erst nachfragen, dann zahlen.</p></div>
+   <div><h3>Datenschutz klären</h3><p>Sobald Schülerinnen und Schüler Daten eingeben, gilt die DSGVO. Die Schule entscheidet, welche Tools erlaubt sind. Frag die Datenschutzbeauftragten oder schau in die Empfehlungen deines Landes.</p></div>
+   <div><h3>Gratis-Limits beachten</h3><p>Viele Limits zählen nur gespeicherte Inhalte. Fertige Pinnwände, Bücher oder Quizze sichern und löschen, dann ist wieder Platz.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">
+  <p class="hand">Geprüft am 01.12.2026</p>
+  <p><b>So wurde geprüft:</b> Preise, Gratis-Limits und Herkunft wurden mit Preisseiten, Hilfe-Artikeln, App-Store-Einträgen und Impressum der Anbieter abgeglichen. Wo ein Anbieter keinen Preis veröffentlicht, steht „auf Anfrage“. Lässt sich eine Angabe nicht belegen, wird der Eintrag als „Teilweise geprüft“ markiert und der Grund genannt. Dollarpreise gelten meist bei jährlicher Zahlung und oft zuzüglich Steuer; im Euro-Raum können Preise abweichen. Anbieter ändern Tarife und Aktionspreise häufig, deshalb vor einem Kauf immer die verlinkte Quelle öffnen.</p>
+  <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p>
+  <p>Weitere Übersichten zum Stöbern: <a href="https://www.uni-muenster.de/imperia/md/content/ifpol/digitale_tools_fur_innerhalb_und_ausserhalb_der_schule.pdf">Uni Münster: Digitale Tools (2026)</a> · <a href="https://www.uni-potsdam.de/fileadmin/projects/schulnetzwerkdigital/Bilder/Listen/2023_Digitale_ToolBox.pdf">Uni Potsdam: Digitale ToolBox</a> · <a href="https://www.ecml.at/de/Resources/Inventory-of-ICT-tools">ECML-Toolverzeichnis</a> · <a href="https://www.gew.de/bildung-digital/apps-und-tools-fuer-lehrkraefte">GEW: Apps und Tools</a></p>
+ </div>
+</footer>
+
+<section class="band" style="padding-top:0" aria-label="Impressum und Datenschutz">
+ <div class="wrap legal">
+  <section id="impressum">
+   <h2>Impressum</h2>
+   <p class="small">Angaben nach § 18 Medienstaatsvertrag (MStV)</p>
+   <p>Mika Lahrmann<br>Scharnhorststraße 58<br>48151 Münster</p>
+   <p>E-Mail: <a href="mailto:kontakt@abofrei-unterrichten.de">kontakt@abofrei-unterrichten.de</a></p>
+   <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Mika Lahrmann, Anschrift wie oben.</p>
+   <p class="small">Abofrei unterrichten ist ein privates, nicht-kommerzielles Projekt: keine Werbung, keine Affiliate-Links, keine bezahlten Einträge.</p>
+  </section>
+  <section id="datenschutz">
+   <h2>Datenschutzerklärung</h2>
+   <p class="small">Stand: 7. Dezember 2026</p>
+   <h3>Verantwortlich</h3>
+   <p>Mika Lahrmann, Scharnhorststraße 58, 48151 Münster, E-Mail: <a href="mailto:kontakt@abofrei-unterrichten.de">kontakt@abofrei-unterrichten.de</a></p>
+   <h3>Bereitstellung der Seite</h3>
+   <p>Diese Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Wenn du sie aufrufst, verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse; nach eigenen Angaben protokolliert und speichert GitHub die IP-Adressen der Besucher aus Sicherheitsgründen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist eine sichere und zuverlässige Bereitstellung der Seite.</p>
+   <p>Dabei können Daten in die USA übermittelt werden. GitHub hält nach eigenen Angaben das EU-US Data Privacy Framework ein; für Unternehmen, die daran teilnehmen, hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+   <h3>Keine Cookies, kein Tracking</h3>
+   <p>Die Inhalte dieser Seite setzen selbst keine Cookies und nutzen keine Analyse-, Tracking- oder Werbedienste. Schriften werden nicht von fremden Servern geladen.</p>
+   <h3>Kontakt per E-Mail</h3>
+   <p>Wenn du mir eine E-Mail schreibst, nutze ich deine Adresse und deine Nachricht nur, um dir zu antworten, und lösche sie, sobald die Sache erledigt ist. Die E-Mails liegen bei meinem E-Mail-Anbieter, der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist, deine Anfrage zu beantworten.</p>
+   <h3>Meldungen über Google Formulare</h3>
+   <p>„Fehler melden / Tool vorschlagen“ öffnet ein Formular bei Google Formulare (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Erst mit diesem Klick werden Daten an Google übertragen. Google verarbeitet dabei technische Daten wie deine IP-Adresse; es gilt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>. Auch dabei können Daten in die USA übermittelt werden.</p>
+   <p>Das Formular fragt nur nach dem Tool, deiner Beschreibung und optional einer Quelle. E-Mail-Adressen werden nicht erfasst; bitte gib keine personenbezogenen Daten ein. Deine Angaben werden in meinem Google-Konto gespeichert, nur zur Prüfung und Verbesserung dieser Seite genutzt und gelöscht, sobald die Meldung bearbeitet ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse sind korrekte Angaben auf dieser Seite.</p>
+   <h3>Links zu anderen Websites</h3>
+   <p>Die Seite verlinkt auf Websites von Anbietern und Quellen. Erst wenn du einen Link anklickst, werden Daten an den jeweiligen Betreiber übertragen; dort gilt dessen Datenschutzerklärung.</p>
+   <h3>Deine Rechte</h3>
+   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten, auf Datenübertragbarkeit und auf Widerspruch gegen die Verarbeitung (Art. 15 bis 21 DSGVO). Schreib dazu an <a href="mailto:kontakt@abofrei-unterrichten.de">kontakt@abofrei-unterrichten.de</a>. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+  </section>
+ </div>
+</section>
+
+<script>
+{
+const CHECKED="01.12.2026";
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfOxMFgCq_5odTV4WNOekcj6OyijHAmBovnKLmLTWM9OevD0g/viewform"; /* Google-Formular für Meldungen */
+const formLink=tool=>FORM+"?"+new URLSearchParams({usp:"pp_url","entry.451696371":"Fehler melden","entry.2220223":tool});
+const TOOLS=[
+ {name:"Kahoot!",cat:"Quiz",url:"https://kahoot.com",
+  free:"Kahoot! Go: Lehrkräfte an Schulen bis 40 Spieler pro Spiel, nur Basis-Fragetypen, ohne Präsentationsfunktionen",
+  price:"Kahoot!+ Bronze 36 $/Jahr (bis 50 Spieler); Silver und Gold regulär 9 bzw. 15 $/Monat bei Jahreszahlung, derzeit oft rabattiert",
+  origin:"Norwegen (Oslo)",
+  tip:"Für eine Klasse bis 40 Schüler reicht die Gratis-Version oft schon.",
+  src:[["Tarife für Schulen","https://kahoot.com/schools/plans/"],["Kahoot! Go","https://kahoot.com/kahoot-go/?lang=fr"],["Firmensitz","https://kahoot.com/company/"]],
+  alts:[
+   {n:"Blooket",u:"https://www.blooket.com",t:"kostenlos bis 60 Spieler",d:"Unbegrenzt viele Fragensets; mit Plus bis 300 Spieler.",s:"https://help.blooket.com/hc/en-us/articles/17351034967959-Is-Blooket-Free"},
+   {n:"Particify",u:"https://particify.de",t:"Basis kostenlos",d:"Live-Quiz, Umfragen und Fragerunde; Open Source, Nachfolger von ARSnova (TH Mittelhessen).",s:"https://www.e-learning.tu-darmstadt.de/werkzeuge/ueberblick/lehre/artikel_details_55360.en.jsp"},
+   {n:"QuizAcademy",u:"https://quizacademy.de",t:"gratis bis 10 Teilnehmende",d:"Deutsches Quiz-Tool, Schüler ohne Konto. Für Schulen 44,99 €/Jahr zzgl. MwSt.",s:"https://quizacademy.de/en/for/schools/"}]},
+ {name:"Wayground (früher Quizizz)",cat:"Quiz",url:"https://wayground.com",
+  free:"Basic für alle Lehrkräfte: bis zu 20 gespeicherte Materialien, begrenzte Fragetypen, bis 100 Teilnehmende pro Sitzung",
+  price:"Kein Einzel-Abo auf der Tarifseite; nur Schul- und Bezirkslizenz, Preis auf Anfrage",
+  origin:"USA (Quizizz Inc.)",
+  tip:"Seit 1. Januar 2026 gilt das 20er-Limit strikt. Kopierte oder bearbeitete öffentliche Quizze zählen mit, unverändert gestartete nicht.",
+  src:[["Tarifseite","https://wayground.com/home/plans"],["Pläne im Überblick","https://help.wayground.com/support/solutions/articles/158000403874-understanding-wayground-plans"],["Speicherlimit","https://help.wayground.com/support/solutions/articles/158000405120-what-s-the-storage-limit-in-my-library-"]],
+  alts:[
+   {n:"Blooket",u:"https://www.blooket.com",t:"kostenlos bis 60 Spieler",d:"Ohne Limit bei der Anzahl der Fragensets.",s:"https://help.blooket.com/hc/en-us/articles/17351034967959-Is-Blooket-Free"},
+   {n:"LearningApps.org",u:"https://learningapps.org",t:"kostenlos",d:"Quiz, Zuordnen, Lückentext u. v. m.; gemeinnütziger Schweizer Verein, Schüler brauchen nur Link oder QR-Code.",s:"https://tu-dresden.de/zlsb/digitalisierung/ressourcen/dateien/angebote/medien-steckbriefe/Steckbrief_LearningApps-1.pdf"}]},
+ {name:"Mentimeter",cat:"Umfragen",url:"https://www.mentimeter.com",
+  free:"50 Teilnehmende pro Monat (einmal im Monat unbegrenzt)",
+  price:"Education Basic ab 11 $/Monat, nur Jahresabo, zzgl. Steuer",
+  origin:"Schweden (Stockholm)",
+  tip:"Manche Unis geben Mentimeter Pro kostenlos aus: erst nachfragen.",
+  src:[["Bildungstarife","https://www.mentimeter.com/plans/education"],["Preis 11 $ (Mentimeter-Blog)","https://www.mentimeter.com/blog/education/kahoot-alternatives"]],
+  alts:[
+   {n:"Particify",u:"https://particify.de",t:"Basis kostenlos",d:"Viele Fragetypen, Wortwolken, Q&A; Open Source.",s:"https://www.e-learning.tu-darmstadt.de/werkzeuge/ueberblick/lehre/artikel_details_55360.en.jsp"},
+   {n:"Lerntools.org",u:"https://lerntools.org",t:"kostenlos",d:"Quiz, Ideensammlung und Online-Umfrage mit Fokus auf Datenschutz.",s:"https://lerntools.org/"}]},
+ {name:"Padlet",cat:"Pinnwände & Whiteboards",url:"https://padlet.com",
+  free:"3 Padlets, Uploads bis 20 MB",
+  price:"Platinum 120 $/Jahr; Classroom ab 160 $/Jahr (2 Lehrkräfte); Schulen ab 1.200 $/Jahr für 10 Lehrkräfte",
+  origin:"USA (San Francisco) und Singapur; Datenschutz an Schulen vorab klären",
+  tip:"Gelöschte Padlets geben Plätze im Gratis-Limit wieder frei.",
+  src:[["Preise für Bildung","https://padlet.com/site/education"],["Alle Tarife","https://api.padlet.com/site/subscriptions"],["Gratis-Limits","https://padlet.help/l/en/article/fu2nn6v4op-how-much-space-am-i-getting-with-a-basic-plan"]],
+  alts:[
+   {n:"TaskCards",u:"https://www.taskcards.de",t:"2 Pinnwände kostenlos",d:"Deutscher Anbieter, Server ausschließlich in Deutschland; für Lehrkräfte ab 30 €/Jahr.",s:"https://www.taskcards.de/#/home/price"},
+   {n:"ONCOO",u:"https://www.oncoo.de",t:"kostenlos",d:"Kartenabfrage, Placemat u. a. per Code, ohne Anmeldung.",s:"https://www.ecml.at/de/Resources/ICT-tools/InventoryID/227"},
+   {n:"Lerntools.org",u:"https://lerntools.org",t:"kostenlos",d:"Gemeinsame Ideensammlung als einfache Pinnwand.",s:"https://lerntools.org/"}]},
+ {name:"TaskCards",cat:"Pinnwände & Whiteboards",url:"https://www.taskcards.de",
+  free:"Free: 2 Pinnwände, Uploads bis 10 MiB",
+  price:"Für Lehrkräfte (Non-Profit-Tarif): Basic 30 €/Jahr (6 Pinnwände), Pro 60 €/Jahr (unbegrenzt); regulär Pro 9 €/Monat oder 80 €/Jahr; alles inkl. MwSt.",
+  origin:"Deutschland (dSign Systems GmbH), Server nur in Deutschland",
+  tip:"Als Lehrkraft gilt der günstigere Non-Profit-Tarif. Einige Unis haben Lizenzen, z. B. Göttingen und Regensburg: an der eigenen Uni nachfragen.",
+  src:[["Preise & Lizenzen","https://www.taskcards.de/#/home/price"],["FAQ Lizenzen","https://docs.taskcards.de/de/faq/license"],["Anbieter und Server","https://www.taskcards.de/"]],
+  alts:[
+   {n:"ONCOO",u:"https://www.oncoo.de",t:"kostenlos",d:"Für schnelle Ideensammlungen ohne Anmeldung der Schüler.",s:"https://www.ecml.at/de/Resources/ICT-tools/InventoryID/227"},
+   {n:"Mindwendel",u:"https://idea.kits.blog",t:"kostenlos",d:"Open-Source-Brainstorming: Ideen sammeln und abstimmen.",s:"https://github.com/b310-digital/mindwendel"}]},
+ {name:"Miro",cat:"Pinnwände & Whiteboards",url:"https://miro.com",
+  free:"Unbegrenzt viele Boards, davon 3 bearbeitbar",
+  price:"Starter 8 $/Monat pro Person bei Jahreszahlung; Education-Plan kostenlos",
+  origin:"USA",
+  tip:"Nicht zahlen: den kostenlosen Education-Plan beantragen. Als Nachweis reicht z. B. ein Studierendenausweis.",
+  src:[["Preise","https://miro.com/pricing/"],["Education-Plan","https://help.miro.com/hc/de/articles/360017730473-Education-Plan"]],
+  alts:[
+   {n:"Collaboard",u:"https://www.collaboard.app/de",t:"gratis: 3 Boards, 5 Personen",d:"Schweizer Software; Gratis-Version auf Servern in den Niederlanden; Bildungsrabatte.",s:"https://www.collaboard.app/pricing"},
+   {n:"TaskCards",u:"https://www.taskcards.de",t:"2 Pinnwände kostenlos",d:"Bietet auch eine Whiteboard-Ansicht; deutscher Anbieter.",s:"https://www.uni-goettingen.de/de/document/download/ef8afdd192fcc14213054c46f6d5c3da.pdf/TaskCards_A4_deutsch_final.pdf"}]},
+ {name:"Quizlet",cat:"Karteikarten",url:"https://quizlet.com",
+  free:"Karteikarten erstellen und lernen, mit Werbung; Lernmodus nur begrenzt",
+  price:"Quizlet Lehrer 35,99 €/Jahr (App Store)",
+  origin:"USA (San Francisco)",
+  tip:"Schüler in deiner Quizlet-Klasse nutzen Lernen und Test für die Klassen-Sets kostenlos. Verifizierte Lehrkräfte können ein Gratisjahr Plus bekommen (Schul-E-Mail nötig).",
+  src:[["App-Store-Preise","https://apps.apple.com/DE/app/id546473125"],["Lernmodus","https://help.quizlet.com/hc/en-us/articles/360030986971-Studying-with-Learn"],["Gratisjahr für Lehrkräfte","https://help.quizlet.com/hc/en-us/articles/42790125124109-Free-Quizlet-Plus-for-verified-teachers"]],
+  alts:[
+   {n:"Knowt",u:"https://knowt.com",t:"Basis kostenlos",d:"Lernmodus, Übungstests und verteilte Wiederholung gratis; Quizlet-Sets lassen sich importieren.",s:"https://knowt.com/learn-mode"},
+   {n:"Anki",u:"https://apps.ankiweb.net",t:"kostenlos (außer iPhone)",d:"Open Source mit verteilter Wiederholung. Computer und Android gratis, die iPhone-App kostet einmalig.",s:"https://apps.ankiweb.net/"},
+   {n:"LearningApps.org",u:"https://learningapps.org",t:"kostenlos",d:"Vokabel- und Begriffsübungen als Zuordnungs- oder Memory-Spiel.",s:"https://tu-dresden.de/zlsb/digitalisierung/ressourcen/dateien/angebote/medien-steckbriefe/Steckbrief_LearningApps-1.pdf"}]},
+ {name:"Edpuzzle",cat:"Video",url:"https://edpuzzle.com",
+  free:"Basic: 20 interaktive Aktivitäten; jede geworbene Lehrkraft bringt 3 mehr",
+  price:"Pro Teacher 15 $/Monat oder 13,75 $/Monat bei Jahreszahlung (165 $/Jahr), unbegrenzte Aktivitäten; Schullizenz auf Anfrage",
+  origin:"Gegründet in Barcelona; Büros in Barcelona und San Francisco",
+  tip:"Kollegen über deinen Link werben: Beide bekommen drei Plätze mehr.",
+  src:[["Preise","https://edpuzzle.com/pricing"],["Kosten und Limit","https://support.edpuzzle.com/hc/en-us/articles/360007746251-What-does-Edpuzzle-cost-and-how-can-I-increase-my-content-limit"],["Über Edpuzzle","https://edpuzzle.com/about"]],
+  alts:[
+   {n:"ZUM-Apps (H5P)",u:"https://apps.zum.de",t:"kostenlos, Konto nötig",d:"„Interactive Video“: Fragen direkt ins Video einbauen. Ohne Konto testbar über einstiegh5p.de (Inhalte dort nach 6 Stunden gelöscht).",s:"https://deutsch-lernen.zum.de/images/f/f4/ZUM-Apps.pdf"}]},
+ {name:"Loom",cat:"Video",url:"https://www.loom.com",
+  free:"Starter: 25 Videos, max. 5 Minuten pro Aufnahme",
+  price:"Business 18 $/Monat pro Person, bei Jahreszahlung bis 17 % günstiger; Bildungsrabatt bis 75 %",
+  origin:"Gehört zu Atlassian",
+  tip:"Der früher kostenlose Education-Plan wird an Neukunden nicht mehr vergeben.",
+  src:[["Preise","https://www.atlassian.com/de/software/loom/pricing"],["Bildungsrabatt","https://support.atlassian.com/loom/docs/loom-education-discount-verification/"]],
+  alts:[
+   {n:"OBS Studio",u:"https://obsproject.com",t:"kostenlos",d:"Open Source, ohne Wasserzeichen oder Zeitlimit; Windows, Mac und Linux.",s:"https://obsproject.com/help"},
+   {n:"Eingebaute Aufnahme",u:"https://support.apple.com/de-de/102618",t:"kostenlos",d:"Windows 11: Snipping Tool (Windows + Umschalt + R). Mac: Umschalt + Befehl + 5.",s:"https://support.microsoft.com/de-de/windows/apps/use-snipping-tool-to-capture-screenshots"}]},
+ {name:"Book Creator",cat:"Interaktive Inhalte",url:"https://bookcreator.com",
+  free:"1 Bibliothek mit 40 Büchern, dauerhaft kostenlos; Schülerkonten gratis",
+  price:"Premium 14 $/Monat oder 150 $/Jahr pro Lehrkraft; iPad-App einmalig 3,99 €",
+  origin:"Großbritannien (Bristol), seit 2025 Teil von Kami (Neuseeland)",
+  tip:"Volle Bibliothek? Bücher als PDF oder EPUB sichern, löschen, weitermachen.",
+  src:[["Kosten","https://intercom.help/bookcreator/en/articles/3561082-how-much-does-book-creator-cost"],["iPad-App","https://bookcreator.com/pricing/ipad/"],["Übernahme durch Kami","https://www.rnz.co.nz/news/business/573266/nz-ed-tech-company-kami-buys-uk-based-book-creator-to-grow-international-reach"]],
+  alts:[
+   {n:"ZUM-Apps (H5P)",u:"https://apps.zum.de",t:"kostenlos, Konto nötig",d:"„Interactive Book“: mehrere Seiten mit Videos, Aufgaben und Texten.",s:"https://apps.zum.de/apps/42748"},
+   {n:"Canva Education",u:"https://www.canva.com/de_de/bildung/",t:"kostenlos für Lehrkräfte",d:"Bücher, Comics und Präsentationen gestalten. Nur für aktive Lehrkräfte an Schulen, nicht für Studierende.",s:"https://www.canva.com/de_de/bildung/zulassungskriterien/"}]},
+ {name:"Genially",cat:"Interaktive Inhalte",url:"https://genially.com",
+  free:"Alle Interaktionen und Animationen; Live-Sitzungen bis 50 Teilnehmende",
+  price:"Edu-Tarife ab 4,99 €/Monat (EduPro, Jahreszahlung)",
+  origin:"Spanien (Córdoba)",
+  tip:"Interaktionen und Animationen sind schon in der Gratis-Version enthalten.",
+  src:[["Tarife für Lehrkräfte","https://genially.com/plans/education"],["Impressum","https://genially.com/legal-notice"]],
+  alts:[
+   {n:"ZUM-Apps (H5P)",u:"https://apps.zum.de",t:"kostenlos, Konto nötig",d:"Interaktive Bilder, Drag-and-Drop und Quizformate mit H5P.",s:"https://deutsch-lernen.zum.de/images/f/f4/ZUM-Apps.pdf"},
+   {n:"Canva Education",u:"https://www.canva.com/de_de/bildung/",t:"kostenlos für Lehrkräfte",d:"Interaktive Präsentationen und Infografiken; nur für aktive Lehrkräfte an Schulen.",s:"https://www.canva.com/de_de/bildung/zulassungskriterien/"}]},
+ {name:"Canva Pro",cat:"Gestaltung",url:"https://www.canva.com",
+  free:"Canva Free mit Grundfunktionen",
+  price:"Pro 144 $/Jahr oder 18 $/Monat (US-Preis, regional abweichend); für Lehrkräfte an Schulen kostenlos über Canva Education",
+  origin:"Australien",
+  tip:"Kein Abo abschließen, sobald du an einer Schule unterrichtest. Lehramtsstudierende sind laut Canva noch nicht berechtigt.",
+  src:[["Pro-Preis","https://www.canva.com/learn/canva-pro-vs-canva-enterprise/"],["Wer berechtigt ist","https://www.canva.com/de_de/bildung/zulassungskriterien/"]],
+  alts:[
+   {n:"Canva Education",u:"https://www.canva.com/de_de/bildung/lehrkrafte/",t:"kostenlos für Lehrkräfte",d:"Fast alle Pro-Funktionen nach Verifizierung als Lehrkraft; Schüler lassen sich in die Klasse einladen.",s:"https://www.canva.com/de_de/bildung/lehrkrafte/"}]},
+ {name:"MindMeister",cat:"Mindmaps",url:"https://www.mindmeister.com",
+  free:"Bis zu 3 Mindmaps",
+  price:"Personal 6,50 $/Monat (Jahreszahlung, zzgl. MwSt.); günstigere Bildungstarife",
+  origin:"Deutschland (München)",
+  tip:"Für eine Mindmap pro Unterrichtsreihe reichen auch kostenlose Tools.",
+  src:[["Preise","https://accounts.meister.co/payments"],["Herkunft (t3n)","https://t3n.de/news/?p=568258"]],
+  alts:[
+   {n:"TeamMapper",u:"https://map.kits.blog",t:"kostenlos",d:"Gemeinsame Mindmaps ohne Anmeldung; Open Source, Maps werden nach 30 Tagen gelöscht.",s:"https://github.com/kitsteam/teammapper"},
+   {n:"WiseMapping",u:"https://www.wisemapping.com/de/",t:"kostenlos",d:"Open Source: Mindmaps erstellen und exportieren.",s:"https://t3n.de/news/?p=568258"}]},
+ {name:"fobizz",cat:"KI",url:"https://fobizz.com",
+  free:"Basic-Lizenz mit begrenzter Nutzung",
+  price:"Tools-Flatrate 119 €/Jahr, Kombi-Flatrate 239 €/Jahr; Schullizenz ab 750 €/Jahr",
+  origin:"Deutschland (Hamburg)",
+  tip:"Im Lehramtsstudium und im Referendariat ist fobizz laut Anbieter kostenlos.",
+  src:[["Preise","https://fobizz.com/de/preise/"],["Ist fobizz kostenlos?","https://fobizz.com/de/ist-fobizz-kostenlos/"]],
+  alts:[
+   {n:"AIS.chat (früher telli)",u:"https://www.lernen-digital.nrw/zugang-zu-AIS.chat",t:"kostenlos über die Schule",d:"KI-Chatbot im Auftrag aller 16 Bundesländer. In NRW für Lehrkräfte im Landes- oder Ersatzschuldienst.",s:"https://www.schulministerium.nrw/ki-chatbot-telli"},
+   {n:"Le Chat (Mistral)",u:"https://chat.mistral.ai",t:"Basis kostenlos",d:"Französischer KI-Chatbot, DSGVO-konform laut Anbieter. Am besten ohne Schülerdaten nutzen.",s:"https://www.uni-muenster.de/imperia/md/content/ifpol/digitale_tools_fur_innerhalb_und_ausserhalb_der_schule.pdf"}]},
+ {name:"Grammarly",cat:"Schreiben",url:"https://www.grammarly.com",
+  free:"Rechtschreibung und Grammatik, 100 KI-Prompts pro Monat",
+  price:"Pro 12 $/Monat",
+  origin:"USA",
+  tip:"Für deutsche Texte lohnt ein Blick auf LanguageTool aus Deutschland.",
+  src:[["Tarife","https://www.grammarly.com/plans"]],
+  alts:[
+   {n:"LanguageTool",u:"https://languagetool.org/de",t:"Basis kostenlos",d:"Gratis bis 10.000 Zeichen pro Textfeld; Premium 59,89 €/Jahr, bis 20 % Bildungsrabatt.",s:"https://help.languagetool.org/hc/de/articles/39254510973335-Welche-Abos-bietet-LanguageTool-an"},
+   {n:"DeepL",u:"https://www.deepl.com",t:"begrenzt kostenlos",d:"Übersetzen und Umformulieren. Achtung: Texte aus der Gratis-Nutzung verwendet DeepL zum KI-Training.",s:"https://www.uni-muenster.de/imperia/md/content/ifpol/digitale_tools_fur_innerhalb_und_ausserhalb_der_schule.pdf"}]},
+ {name:"Classroomscreen Pro",cat:"Klassenführung",url:"https://classroomscreen.com",
+  free:"Basic: alle 26 Widgets (Timer, Zufallsauswahl, Gruppen u. a.), 3 Namenslisten; auch ohne Konto nutzbar",
+  price:"Pro 36 €/Jahr",
+  origin:"Niederlande (Classroomscreen B.V.)",
+  tip:"Pro bringt vor allem Speichern und unbegrenzte Namenslisten. Für den Anfang reicht Basic.",
+  src:[["Preise","https://classroomscreen.com/pricing/"],["Kontotypen","https://classroomscreen.com/helpcenter/different-account-types"],["Firmendaten","https://help.classroomscreen.com/article/81-tax-information"]],
+  alts:[
+   {n:"Classroomscreen Basic",u:"https://classroomscreen.com",t:"kostenlos",d:"Alle Widgets, auch ohne Konto.",s:"https://classroomscreen.com/helpcenter/different-account-types"},
+   {n:"Wheel of Names",u:"https://wheelofnames.com",t:"kostenlos",d:"Glücksrad im Browser, ohne Anmeldung; alle Funktionen gratis.",s:"https://wheelofnames.com/"}]},
+ {name:"Team Shake",cat:"Klassenführung",url:"https://apps.apple.com/de/app/team-shake/id390812953",
+  free:"Keine Gratis-Version",
+  price:"Einmalig 1,99 € (iOS), kein Abo",
+  origin:"USA (Rhine-o Enterprises); laut App Store keine Datenerfassung",
+  tip:"Fürs Sportteam praktisch: ausgeglichene Teams nach Stärke, Abwesende ausblenden.",
+  src:[["App Store","https://apps.apple.com/de/app/team-shake/id390812953"]],
+  alts:[
+   {n:"Classroomscreen",u:"https://classroomscreen.com",t:"Basis kostenlos",d:"Widget für Zufallsgruppen auf dem Beamer.",s:"https://help.d-e.org/software-and-web-services/classroomscreen-for-teachers"},
+   {n:"Groups – Random Team Generator",u:"https://apps.apple.com/de/app/groups-app/id1160022250",t:"gratis mit In-App-Käufen",d:"iPad-App, die Zufallsgruppen bildet.",s:"https://apps.apple.com/de/app/groups-app/id1160022250"}]},
+ {name:"Actionbound",cat:"Rallyes",url:"https://de.actionbound.com",
+  free:"Für private Zwecke kostenlos; 14 Tage Testzugang",
+  price:"An Schulen Lizenz nötig: Lehrkraft 59 €/Jahr, 5 Lehrkräfte 175 €/Jahr, ganze Schule 585 €/Jahr (inkl. MwSt.)",
+  origin:"Deutschland (Actionbound GmbH, Bayern)",
+  tip:"In NRW nicht zahlen: BIPARCOURS ist die kostenlose Bildungsversion von Actionbound.",
+  src:[["FAQ Kosten","https://de.actionbound.com/faq"],["Schullizenzen","https://de.actionbound.com/license/school/1"],["Impressum","https://en.actionbound.com/impressum"]],
+  alts:[
+   {n:"BIPARCOURS",u:"https://biparcours.de",t:"kostenlos für Schulen in NRW",d:"Quiz-Rallyes und digitale Schnitzeljagden von Bildungspartner NRW.",s:"https://www.schulministerium.nrw/biparcours-die-bildungs-app-von-bildungspartner-nrw"}]},
+ {name:"Buzzard",cat:"Politische Bildung",url:"https://www.buzzard.org",
+  free:"Kostenlose Version; alle Perspektiven, Audio und Unterrichtsmaterial nur mit Abo oder Schullizenz",
+  price:"Lehrkräfte-Vollversion 14,99 €/Monat, 99 €/Jahr oder 179 € für 2 Jahre; Schullizenz ab 840 €/Jahr (bis 10 Lehrkräfte, 3 Jahre Mindestlaufzeit); alles inkl. MwSt.",
+  origin:"Deutschland (The Buzzard UG, Berlin)",
+  tip:"Die „Debatten des Monats“ mit Klett sind frei verfügbar. Für die Schullizenz nennt Buzzard Fördermöglichkeiten, z. B. über das Startchancen-Programm oder den Schulträger.",
+  src:[["Preise für Lehrkräfte","https://www.buzzard.org/fuer-lehrkraefte/abo-starten"],["Schullizenz","https://www.buzzard.org/schullizenz"],["App Store","https://apps.apple.com/de/app/buzzard/id1504552688"],["Impressum","https://www.buzzard.org/impressum"]],
+  alts:[
+   {n:"Debatte des Monats (Buzzard & Klett)",u:"https://buzzard.org/debatten-des-monats/",t:"kostenlos",d:"Einmal im Monat eine aktuelle Streitfrage mit sechs bis sieben Perspektiven, alle Ausgaben frei verfügbar.",s:"https://www.news4teachers.de/2024/10/klett-und-buzzard-staerken-demokratiekompetenz-und-politische-bildung-im-klassenzimmer/"},
+   {n:"euro|topics (bpb)",u:"https://www.eurotopics.net/de/",t:"kostenlos",d:"Tägliche europäische Presseschau der Bundeszentrale für politische Bildung: übersetzte Kommentare aus Medien des gesamten politischen Spektrums, auch als Newsletter.",s:"https://www.bpb.de/mediathek/video/274199/euro-topics/"}]},
+ {name:"TeacherTool 7",cat:"Organisation & Noten",url:"https://teachertool.de",
+  free:"Keine Gratis-Version; TeacherTool Complete gibt es als Abo",
+  price:"Einmalig 29,99 € (App Store)",
+  origin:"Entwickler Udo Hilwerling; laut App Store keine Datenerfassung",
+  tip:"Noten sind personenbezogene Daten: vorher klären, ob deine Schule die App erlaubt.",
+  src:[["App Store (29,99 €)","https://apps.apple.com/at/app/teachertool-7/id1606505499?l=en-GB"],["TeacherTool Complete","https://apps.apple.com/DE/app/id1219948639"]],
+  alts:[
+   {n:"TeacherStudio",u:"https://apps.apple.com/ch/app/teacherstudio/id1145795564",t:"2 Kurse kostenlos",d:"Noten, Lehrerkalender, Kursheft und Sitzplan; laut Anbieter für Referendare mit wenigen Kursen gedacht.",s:"https://apps.apple.com/ch/app/teacherstudio/id1145795564"},
+   {n:"Bunt",u:"https://apps.apple.com/de/app/id6478398308",t:"kostenlos",d:"Noten, Sitzplan, Stundenplan und To-dos; laut App Store keine Datenerfassung.",s:"https://apps.apple.com/de/app/id6478398308"}]},
+ {name:"Doodle",cat:"Termine",url:"https://doodle.com",
+  free:"Gruppenumfragen, Buchungsseite und Eintragslisten; werbefrei nur mit Professional",
+  price:"Professional 17 €/Monat oder 132 €/Jahr",
+  origin:"Schweiz (Doodle AG, Zürich)",
+  tip:"Für Elternsprechtag oder Teamtreffen reicht eine werbefreie Gratis-Alternative.",
+  src:[["Preise","https://help.doodle.com/en/articles/9457366-how-much-does-doodle-cost"],["Impressum","https://doodle.com/imprint"]],
+  alts:[
+   {n:"Nuudel",u:"https://nuudel.digitalcourage.de",t:"kostenlos",d:"Terminumfragen von Digitalcourage e. V., ohne Konto und ohne Werbung.",s:"https://www.pctipp.ch/themen/tests/web-tool-test-nuudel"},
+   {n:"DFN-Terminplaner",u:"https://terminplaner.dfn.de",t:"kostenlos",d:"Vom Deutschen Forschungsnetz; ohne Anmeldung nutzbar, keine Werbung.",s:"https://www.dr-datenschutz.de/dfn-terminplaner-datenschutzkonforme-doodle-alternative/"}]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS=["Alle",...new Set(TOOLS.map(t=>t.cat))];
+let cat="Alle",q="";
+const altSet=new Set(TOOLS.flatMap(t=>t.alts.map(a=>a.n)));
+$("sPaid").textContent=TOOLS.length;
+$("sFree").textContent=altSet.size;
+$("sAll").textContent=new Set([...TOOLS.map(t=>t.name),...altSet]).size;
+
+const chips=$("chips");
+chips.innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;
+ chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat));render()});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+
+function render(){
+ const list=TOOLS.filter(t=>(cat==="Alle"||t.cat===cat)&&(!q||(t.name+" "+t.cat+" "+t.free+" "+t.alts.map(a=>a.n+" "+a.d).join(" ")).toLowerCase().includes(q)));
+ $("count").textContent=list.length===TOOLS.length?`Alle ${list.length} Bezahl-Tools mit Alternativen`:`${list.length} von ${TOOLS.length} Bezahl-Tools`;
+ $("grid").innerHTML=list.length?list.map(t=>`
+  <article class="card">
+   <div class="top"><h2>${esc(t.name)}</h2><span class="cat">${esc(t.cat)}</span></div>
+   <div><span class="badge${t.note?" part":""}">${t.note?"Teilweise geprüft":"Geprüft"} am ${CHECKED}</span></div>
+   ${t.note?`<p class="note">${esc(t.note)}</p>`:""}
+   <dl>
+    <dt>Gratis-Version</dt><dd>${esc(t.free)}</dd>
+    <dt>Bezahlt</dt><dd class="price">${esc(t.price)}</dd>
+    <dt>Anbieter</dt><dd>${esc(t.origin)}</dd>
+   </dl>
+   <div class="alts"><h3>Alternativen</h3>
+    ${t.alts.map(a=>`<div class="alt"><a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.n)}</a><span class="tag">${esc(a.t)}</span><p>${esc(a.d)} <a class="src" href="${esc(a.s)}" target="_blank" rel="noopener">Quelle</a></p></div>`).join("")}
+   </div>
+   <p class="hand" style="margin:0">${esc(t.tip)}</p>
+   <p class="meta"><span>Quellen:</span>${t.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}<a class="linkbtn" href="${esc(formLink(t.name))}" target="_blank" rel="noopener" title="Öffnet ein Google-Formular in einem neuen Tab">Fehler melden</a></p>
+  </article>`).join(""):`<div class="empty">Kein Tool gefunden. Versuch einen anderen Suchbegriff.</div>`;
+}
+render();
+
+}
+</script>
+</body>
+</html>
